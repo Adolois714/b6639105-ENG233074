@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+secretGenerator:
+  - name: jenkins-secret
+    namespace: ci-cd
+    envs:
+      - .env
+  - name: grafana-secret
+    namespace: monitoring
+    envs:
+      - .env
